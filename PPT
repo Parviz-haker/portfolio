@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Муродова Парвиз | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg:#0f2027;
+--bg2:#203a43;
+--text:white;
+--card:rgba(255,255,255,0.08);
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,var(--bg),var(--bg2));
+color:var(--text);
+overflow-x:hidden;
+}
+
+/* PARTICLES */
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:-1;
+}
+
+/* HERO */
+header{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+.logo{
+width:110px;
+height:110px;
+border-radius:50%;
+background:white;
+color:#203a43;
+display:flex;
+justify-content:center;
+align-items:center;
+font-weight:800;
+font-size:34px;
+margin-bottom:20px;
+box-shadow:0 0 40px rgba(255,255,255,0.7);
+}
+
+h1{
+font-size:45px;
+margin-bottom:10px;
+}
+
+header p{
+opacity:0.8;
+margin-bottom:20px;
+}
+
+nav a{
+margin:0 15px;
+text-decoration:none;
+color:var(--text);
+position:relative;
+}
+
+nav a::after{
+content:"";
+position:absolute;
+width:0%;
+height:2px;
+background:white;
+left:0;
+bottom:-5px;
+transition:0.4s;
+}
+
+nav a:hover::after{
+width:100%;
+}
+
+section{
+padding:80px 20px;
+text-align:center;
+}
+
+.card{
+background:var(--card);
+backdrop-filter:blur(12px);
+padding:30px;
+margin:20px auto;
+max-width:600px;
+border-radius:20px;
+transition:0.6s;
+opacity:0;
+transform:translateY(40px);
+}
+
+.card.show{
+opacity:1;
+transform:translateY(0);
+}
+
+/* SKILLS BARS */
+.skill{
+margin:15px 0;
+text-align:left;
+}
+
+.bar{
+background:rgba(255,255,255,0.2);
+height:8px;
+border-radius:10px;
+overflow:hidden;
+}
+
+.progress{
+height:8px;
+background:#00e0ff;
+width:0;
+transition:1.5s;
+}
+
+button{
+margin-top:15px;
+padding:12px 25px;
+border:none;
+border-radius:25px;
+cursor:pointer;
+font-weight:600;
+}
+
+footer{
+text-align:center;
+padding:25px;
+opacity:0.6;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<header>
+<div class="logo">MP</div>
+<h1>Муродова Парвиз</h1>
+<p>Frontend Developer | Student</p>
+
+<nav>
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<section id="about">
+<h2>About Me</h2>
+<div class="card">
+<p>Я создаю современные сайты с анимациями и красивым дизайном.</p>
+</div>
+</section>
+
+<section id="skills">
+<h2>Skills</h2>
+<div class="card">
+<div class="skill">
+HTML
+<div class="bar"><div class="progress" data-width="90%"></div></div>
+</div>
+<div class="skill">
+CSS
+<div class="bar"><div class="progress" data-width="80%"></div></div>
+</div>
+<div class="skill">
+JavaScript
+<div class="bar"><div class="progress" data-width="60%"></div></div>
+</div>
+</div>
+</section>
+
+<section id="projects">
+<h2>Projects</h2>
+<div class="card">
+<p>• Portfolio Website</p>
+<p>• Calculator App</p>
+<p>• Landing Page</p>
+</div>
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+<div class="card">
+<p>Email: yourmail@gmail.com</p>
+<button onclick="hello()">Say Hello</button>
+</div>
+</section>
+
+<footer>
+© 2026 Муродова Парвиз | All Rights Reserved
+</footer>
+
+<script>
+// Scroll animation
+const cards=document.querySelectorAll(".card");
+const progressBars=document.querySelectorAll(".progress");
+
+window.addEventListener("scroll",()=>{
+const trigger=window.innerHeight*0.8;
+
+cards.forEach(card=>{
+if(card.getBoundingClientRect().top<trigger){
+card.classList.add("show");
+}
+});
+
+progressBars.forEach(bar=>{
+if(bar.getBoundingClientRect().top<trigger){
+bar.style.width=bar.dataset.width;
+}
+});
+});
+
+function hello(){
+alert("Спасибо за сообщение 🚀");
+}
+
+/* PARTICLES */
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let particlesArray=[];
+for(let i=0;i<80;i++){
+particlesArray.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+size:Math.random()*3,
+speedY:Math.random()*1
+});
+}
+
+function animate(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+particlesArray.forEach(p=>{
+p.y+=p.speedY;
+if(p.y>canvas.height)p.y=0;
+ctx.fillStyle="white";
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+ctx.fill();
+});
+requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
